@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To my Irish</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #f9f0ff 0%, #fff0f7 100%);
+            color: #5a3d5c;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.92);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(165, 105, 165, 0.15);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #ffebf3;
+            min-height: 700px;
+        }
+        
+        .envelope-flap {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(to bottom right, #ffafbd, #ffc3a0);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            position: absolute;
+            top: 0;
+            z-index: 5;
+            transform-origin: top;
+            transition: transform 1.5s ease;
+        }
+        
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+        
+        /* Sealed envelope cover */
+        .envelope-sealed {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            border-radius: 20px;
+        }
+        
+        .envelope-open .envelope-sealed {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-20px);
+        }
+        
+        .seal-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .seal-subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            max-width: 600px;
+            line-height: 1.6;
+            font-style: italic;
+        }
+        
+        .open-button {
+            background: white;
+            color: #ff4d7e;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            margin-top: 20px;
+        }
+        
+        .open-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .seal-heart {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header {
+            text-align: center;
+            padding: 40px 20px 30px;
+            background: linear-gradient(to right, #ffafbd, #ffc3a0);
+            color: white;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease 0.5s;
+        }
+        
+        .envelope-open .header {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+        
+        .heart {
+            color: #ff4d7e;
+            animation: heartbeat 1.5s infinite;
+            display: inline-block;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.2); }
+            10% { transform: scale(1.1); }
+            15% { transform: scale(1.3); }
+            50% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        .letter-content {
+            padding: 40px;
+            line-height: 1.8;
+            font-size: 1.15rem;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease 0.8s;
+        }
+        
+        .envelope-open .letter-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .salutation {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: #d46a8c;
+        }
+        
+        .letter-body {
+            margin-bottom: 40px;
+        }
+        
+        .letter-body p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        .closing {
+            text-align: right;
+            margin-top: 50px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #d46a8c;
+        }
+        
+        .interactive-section {
+            padding: 30px 40px;
+            background-color: #fff9fc;
+            border-top: 2px dashed #ffc3a0;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease 1s;
+        }
+        
+        .envelope-open .interactive-section {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .secret-message {
+            background-color: #fef5f9;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #ffafbd;
+            display: none;
+        }
+        
+        .secret-message.show {
+            display: block;
+            animation: fadeIn 1s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        button {
+            background: linear-gradient(to right, #ffafbd, #ffc3a0);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 175, 189, 0.4);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 175, 189, 0.6);
+        }
+        
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 100;
+            color: #ff4d7e;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+            border: 2px solid #ffafbd;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        
+        .envelope-open .music-control {
+            opacity: 1;
+            transform: scale(1);
+            transition: all 0.5s ease 1.5s;
+        }
+        
+        .music-control:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255, 77, 126, 0.4);
+        }
+        
+        .music-control.playing {
+            background: #ff4d7e;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 77, 126, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 77, 126, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 77, 126, 0); }
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: #a08ba1;
+            border-top: 1px solid #f0e0e8;
+            opacity: 0;
+            transition: opacity 1s ease 1.2s;
+        }
+        
+        .envelope-open .footer {
+            opacity: 1;
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: 24px;
+            color: rgba(255, 77, 126, 0.3);
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .letter-content {
+                padding: 25px;
+            }
+            
+            .salutation, .closing {
+                font-size: 1.8rem;
+            }
+            
+            .seal-title {
+                font-size: 3rem;
+            }
+            
+            .seal-subtitle {
+                font-size: 1.3rem;
+                padding: 0 20px;
+            }
+            
+            .open-button {
+                padding: 15px 30px;
+                font-size: 1.1rem;
+            }
+            
+            .seal-heart {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="hearts-container"></div>
+    
+    <div class="container" id="envelope">
+        <!-- Sealed envelope cover (shown first) -->
+        <div class="envelope-sealed">
+            <div class="seal-heart">❤</div>
+            <h1 class="seal-title">For My Irish</h1>
+            <p class="seal-subtitle">A sealed love letter awaits you, my dearest. Click the button below to open this special message from my heart.</p>
+            <button class="open-button" id="openButton">
+                <i class="fas fa-envelope-open-text"></i> Open Love Letter
+            </button>
+        </div>
+        
+        <!-- Envelope flap -->
+        <div class="envelope-flap"></div>
+        
+        <!-- Letter Content (hidden until opened) -->
+        <div class="header">
+            <h1><span class="heart">❤</span> For My Dearest Baby "Irish" <span class="heart">❤</span></h1>
+            <p>A digital love letter from my heart</p>
+        </div>
+        
+        <div class="letter-content">
+            <div class="salutation">My Baby,</div>
+            
+            <div class="letter-body" id="letterText">
+                <p>From the moment our paths crossed, my world has been painted in brighter colors, filled with deeper meaning, and warmed by a love I never knew possible.</p>
+                
+                <p>I find myself thinking of you at the most unexpected times - Kung ma mus on ko, ang beautiful sunset, and the smell of your perfume sa jacket kag mga bayo nga imo gina pahulam - everything seems to whisper your name. You've become my favorite thought, my happiest moment, my safest place.</p>
+                
+                <p>I cherish the way your eyes light up when you laugh, the sound of your voice when you share your dreams, and the comfort of your presence even in silence. With you, I've discovered a love that feels like coming home - a place where I am completely understood, accepted, and cherished.</p>
+                
+                <p>This letter is just a small token of what fills my heart every day. A reminder that you are loved beyond measure, appreciated beyond words, and valued beyond compare.</p>
+                
+                <p>No matter where life takes us, my heart will always find its way back to you.</p>
+            </div>
+            
+            <div class="closing">
+                Forever Yours,<br>
+                <span id="yourName">Fritz Laurince</span>
+            </div>
+        </div>
+        
+        <div class="interactive-section">
+            <h3><span class="heart">❤</span> A Special Message Just For You <span class="heart">❤</span></h3>
+            <p>Click below to reveal a secret message</p>
+            <button id="secretButton">Open Secret Message</button>
+            
+            <div class="secret-message" id="secretMessage">
+                <h4>My Promise to You</h4>
+                <p>I promise to choose you every single day, to always trust you pasensyahi lng ko sa mga na hamabal ko nga naka sakit simo sorry gid baby, and I stand by you through all of life's adventures, to love you more with each passing sunrise. You are my greatest blessing, and I will spend my lifetime showing you just how much you mean to me.</p>
+                <p>Always remember: You are loved, you are valued, and you make my world complete.</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>This love letter website was created especially just for you "Irish Moncales" my baby • Forever and always</p>
+        </div>
+    </div>
+    
+    <div class="music-control" id="musicControl">
+        <i class="fas fa-music"></i>
+    </div>
+
+    <audio id="backgroundMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-loving-you-117.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create floating hearts
+            const heartsContainer = document.getElementById('hearts-container');
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerHTML = '❤';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heartsContainer.appendChild(heart);
+            }
+            
+            // Get elements
+            const envelope = document.getElementById('envelope');
+            const openButton = document.getElementById('openButton');
+            
+            // Open button click to reveal letter
+            openButton.addEventListener('click', function() {
+                // Open the envelope
+                envelope.classList.add('envelope-open');
+                
+                // Change the open button text and disable it
+                openButton.innerHTML = '<i class="fas fa-heart"></i> Letter Opened!';
+                openButton.style.background = '#ff4d7e';
+                openButton.style.color = 'white';
+                openButton.disabled = true;
+                
+                // Add lots of floating hearts when envelope opens
+                for (let i = 0; i < 25; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.classList.add('floating-heart');
+                        heart.innerHTML = '❤';
+                        heart.style.left = Math.random() * 100 + 'vw';
+                        heart.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                        heart.style.fontSize = (Math.random() * 30 + 25) + 'px';
+                        heart.style.color = 'rgba(255, 77, 126, 0.8)';
+                        heart.style.zIndex = '20';
+                        heartsContainer.appendChild(heart);
+                        
+                        // Remove heart after animation completes
+                        setTimeout(() => {
+                            heart.remove();
+                        }, 18000);
+                    }, i * 150);
+                }
+                
+                // Play a subtle sound effect (optional)
+                try {
+                    const openSound = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-page-turn-single-1106.mp3');
+                    openSound.volume = 0.3;
+                    openSound.play();
+                } catch (e) {
+                    console.log("Sound effect not critical");
+                }
+            });
+            
+            // Secret message button
+            const secretButton = document.getElementById('secretButton');
+            const secretMessage = document.getElementById('secretMessage');
+            
+            secretButton.addEventListener('click', function() {
+                secretMessage.classList.toggle('show');
+                secretButton.textContent = secretMessage.classList.contains('show') ? 
+                    'Close Secret Message' : 'Open Secret Message';
+                
+                // Add floating hearts when secret is revealed
+                if (secretMessage.classList.contains('show')) {
+                    for (let i = 0; i < 10; i++) {
+                        setTimeout(() => {
+                            const heart = document.createElement('div');
+                            heart.classList.add('floating-heart');
+                            heart.innerHTML = '❤';
+                            heart.style.left = Math.random() * 100 + 'vw';
+                            heart.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                            heart.style.fontSize = (Math.random() * 25 + 20) + 'px';
+                            heart.style.color = 'rgba(255, 77, 126, 0.7)';
+                            heartsContainer.appendChild(heart);
+                            
+                            // Remove heart after animation completes
+                            setTimeout(() => {
+                                heart.remove();
+                            }, 18000);
+                        }, i * 200);
+                    }
+                }
+            });
+            
+            // Music control
+            const musicControl = document.getElementById('musicControl');
+            const backgroundMusic = document.getElementById('backgroundMusic');
+            let musicPlaying = false;
+            let userHasInteracted = false;
+            
+            // Function to play music
+            function playMusic() {
+                if (!userHasInteracted) {
+                    alert("💝 Please click anywhere on the page first, then click the music button again to play romantic background music.");
+                    return;
+                }
+                
+                if (musicPlaying) {
+                    // Pause music
+                    backgroundMusic.pause();
+                    musicPlaying = false;
+                    musicControl.innerHTML = '<i class="fas fa-music"></i>';
+                    musicControl.classList.remove('playing');
+                } else {
+                    // Play music
+                    backgroundMusic.volume = 0.3;
+                    backgroundMusic.play()
+                        .then(() => {
+                            musicPlaying = true;
+                            musicControl.innerHTML = '<i class="fas fa-pause"></i>';
+                            musicControl.classList.add('playing');
+                        })
+                        .catch(error => {
+                            console.log("Audio play failed:", error);
+                            alert("Please click anywhere on the page first, then try the music button again.");
+                        });
+                }
+            }
+            
+            // When user clicks music button
+            musicControl.addEventListener('click', playMusic);
+            
+            // When user clicks ANYWHERE on the page
+            document.addEventListener('click', function() {
+                userHasInteracted = true;
+                document.removeEventListener('click', arguments.callee);
+            }, { once: true });
+            
+            // Set initial volume
+            backgroundMusic.volume = 0.3;
+            
+            // Personalize with your name
+            const yourName = document.getElementById('yourName');
+            yourName.textContent = "Fritz Laurince";
+        });
+    </script>
+</body>
+</html>
